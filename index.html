@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Marketing Specialisation — Digital Scholar × ISBR</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #08090A;
+  --bg2:       #0F1012;
+  --bg3:       #161719;
+  --border:    rgba(255,255,255,0.07);
+  --border2:   rgba(255,255,255,0.12);
+  --muted:     #505258;
+  --body:      #8A8B94;
+  --silver:    #C2C3CC;
+  --white:     #F0F0F2;
+  --gold:      #E8C56A;
+  --gold2:     #F5D98A;
+  --gold-bg:   rgba(232,197,106,0.08);
+  --meta:      #FF6B47;
+  --meta-bg:   rgba(255,107,71,0.08);
+  --meta-bd:   rgba(255,107,71,0.2);
+  --google:    #4A9EE8;
+  --google-bg: rgba(74,158,232,0.08);
+  --google-bd: rgba(74,158,232,0.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--silver);font-family:'Inter',sans-serif;font-weight:300;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;background:rgba(8,9,10,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:stretch;height:48px;}
+.nav-brand{padding:0 24px;display:flex;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--border);white-space:nowrap;}
+.nav-links{display:flex;flex:1;}
+.nav-link{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--border);transition:color .2s,background .2s;gap:8px;}
+.nav-link:last-child{border-right:none;}
+.nav-link .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.nav-link.meta:hover{color:var(--meta);background:var(--meta-bg);}
+.nav-link.meta .dot{background:var(--meta);}
+.nav-link.google:hover{color:var(--google);background:var(--google-bg);}
+.nav-link.google .dot{background:var(--google);}
+.nav-link.outcomes:hover{color:var(--gold);background:var(--gold-bg);}
+.nav-link.outcomes .dot{background:var(--gold);}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 360px;min-height:100vh;border-bottom:1px solid var(--border);}
+.hero-left{padding:80px 64px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border);position:relative;overflow:hidden;}
+.hero-left::before{content:'PM';position:absolute;bottom:-40px;left:-10px;font-family:'Syne',sans-serif;font-weight:800;font-size:260px;color:rgba(255,255,255,0.015);line-height:1;pointer-events:none;user-select:none;}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:12px;}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold);}
+.hero-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,5vw,68px);line-height:1.0;color:var(--white);letter-spacing:-2px;margin-bottom:24px;}
+.hero-title span{color:var(--gold);}
+.hero-desc{font-size:15px;color:var(--body);max-width:480px;line-height:1.7;margin-bottom:48px;}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.pill{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;padding:6px 14px;border:1px solid var(--border2);color:var(--body);text-transform:uppercase;transition:border-color .2s,color .2s;}
+.pill.hi{border-color:var(--gold);color:var(--gold);background:var(--gold-bg);}
+
+/* HERO STATS */
+.hero-right{display:flex;flex-direction:column;}
+.stat-block{flex:1;padding:36px 32px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;transition:background .2s;}
+.stat-block:last-child{border-bottom:none;}
+.stat-block:hover{background:var(--bg2);}
+.stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:48px;line-height:1;color:var(--white);margin-bottom:4px;}
+.stat-unit{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.stat-desc{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* PART HEADER */
+.part-header{display:grid;grid-template-columns:4px 1fr;border-bottom:1px solid var(--border);}
+.part-bar{background:var(--meta);}
+.part-bar.g{background:var(--google);}
+.part-header-inner{padding:40px 64px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.part-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;}
+.part-lbl.m{color:var(--meta);}
+.part-lbl.g{color:var(--google);}
+.part-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(24px,3vw,38px);color:var(--white);letter-spacing:-1px;line-height:1.1;}
+.part-badge{padding:10px 24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;flex-shrink:0;}
+.part-badge.m{background:var(--meta-bg);color:var(--meta);border:1px solid var(--meta-bd);}
+.part-badge.g{background:var(--google-bg);color:var(--google);border:1px solid var(--google-bd);}
+
+/* MODULE */
+.module{display:grid;grid-template-columns:80px 1fr;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.module:hover,.module.open{background:var(--bg2);}
+.mod-num-col{display:flex;align-items:flex-start;justify-content:center;padding:28px 0;border-right:1px solid var(--border);}
+.mod-num{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--muted);letter-spacing:1px;transition:color .2s;}
+.module:hover .mod-num,.module.open .mod-num{color:var(--gold);}
+.mod-main{padding:28px 64px 28px 40px;}
+.mod-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+.mod-titles{flex:1;}
+.mod-name{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(14px,1.6vw,17px);color:var(--white);line-height:1.25;letter-spacing:-0.3px;transition:color .2s;}
+.module:hover .mod-name{color:var(--gold2);}
+.mod-tag{font-size:12px;color:var(--muted);margin-top:3px;font-style:italic;}
+.expand-btn{width:24px;height:24px;border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:border-color .2s,background .2s,transform .3s;}
+.expand-btn svg{width:10px;height:10px;stroke:var(--muted);fill:none;stroke-width:2.5;stroke-linecap:round;transition:stroke .2s;}
+.module.open .expand-btn{border-color:var(--gold);background:var(--gold-bg);transform:rotate(45deg);}
+.module.open .expand-btn svg{stroke:var(--gold);}
+
+/* MODULE BODY */
+.mod-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),opacity .3s;opacity:0;}
+.module.open .mod-body{max-height:900px;opacity:1;}
+.mod-body-inner{padding:20px 0 8px;border-top:1px solid var(--border);margin-top:20px;}
+.kv-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.tlist{list-style:none;margin-bottom:20px;}
+.tlist li{font-size:13px;color:var(--body);padding:7px 0 7px 18px;position:relative;border-bottom:1px solid rgba(255,255,255,0.03);line-height:1.55;}
+.tlist li:last-child{border-bottom:none;}
+.tlist li::before{content:'';position:absolute;left:0;top:15px;width:8px;height:1px;background:var(--gold);}
+.outcome-row{display:flex;gap:16px;align-items:flex-start;padding:14px 18px;background:var(--bg3);border-left:2px solid var(--gold);margin-top:4px;}
+.ot-tag{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);flex-shrink:0;padding-top:2px;white-space:nowrap;}
+.ot-txt{font-size:13px;color:var(--silver);font-style:italic;line-height:1.55;}
+
+/* TOOLS */
+.tools-section{border-bottom:1px solid var(--border);}
+.tools-hd{padding:40px 64px 24px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);}
+.tools-col{padding:32px 64px 40px;border-right:1px solid var(--border);}
+.tools-col:last-child{border-right:none;}
+.tools-col-ttl{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;letter-spacing:-0.3px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.tools-col-ttl.m{color:var(--meta);}
+.tools-col-ttl.g{color:var(--google);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{font-family:'JetBrains Mono',monospace;font-size:10px;padding:5px 12px;border:1px solid var(--border2);color:var(--body);letter-spacing:.3px;transition:border-color .2s,color .2s,background .2s;cursor:default;}
+.chip:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-bg);}
+
+/* OUTCOMES */
+.outcomes-section{border-bottom:1px solid var(--border);}
+.sec-hd{padding:40px 64px 0;}
+.sec-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,3vw,32px);color:var(--white);letter-spacing:-1px;margin-top:8px;}
+.oc-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);margin-top:32px;}
+.oc-card{padding:36px 40px;border-right:1px solid var(--border);transition:background .2s;}
+.oc-card:last-child{border-right:none;}
+.oc-card:hover{background:var(--bg2);}
+.oc-num{font-family:'Syne',sans-serif;font-weight:800;font-size:48px;color:rgba(255,255,255,0.04);line-height:1;margin-bottom:16px;}
+.oc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--white);margin-bottom:10px;letter-spacing:-0.2px;}
+.oc-body{font-size:13px;color:var(--body);line-height:1.65;}
+
+/* CERT */
+.cert-section{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
+.cert-left{padding:56px 64px;border-right:1px solid var(--border);position:relative;overflow:hidden;}
+.cert-left::after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent 60%);}
+.cert-eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.cert-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(20px,2.5vw,28px);color:var(--white);letter-spacing:-.5px;line-height:1.2;margin-bottom:16px;}
+.cert-desc{font-size:13px;color:var(--body);line-height:1.7;margin-bottom:28px;}
+.cert-badge{display:inline-block;padding:12px 24px;border:1px solid var(--gold);font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:var(--gold);letter-spacing:.5px;background:var(--gold-bg);}
+.cert-right{padding:56px 64px;background:var(--bg2);}
+.cert-list{list-style:none;}
+.cert-list li{font-size:13px;color:var(--body);padding:10px 0 10px 22px;position:relative;border-bottom:1px solid var(--border);line-height:1.4;}
+.cert-list li:last-child{border-bottom:none;}
+.cert-list li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-size:11px;top:11px;font-weight:600;}
+
+/* FOOTER */
+.site-footer{padding:24px 64px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-txt{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;}
+.fade-in.visible{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-left{padding:56px 40px;border-right:none;border-bottom:1px solid var(--border);}
+  .hero-right{flex-direction:row;flex-wrap:wrap;}
+  .stat-block{flex:1;min-width:150px;border-right:1px solid var(--border);border-bottom:none;}
+  .stat-block:last-child{border-right:none;}
+  .part-header-inner{padding:28px 40px;}
+  .mod-main{padding:22px 40px 22px 28px;}
+  .tools-hd{padding:32px 40px 20px;}
+  .tools-col{padding:24px 40px 32px;}
+  .sec-hd{padding:32px 40px 0;}
+  .cert-left,.cert-right{padding:40px 40px;}
+  .site-footer{padding:20px 40px;}
+}
+@media(max-width:640px){
+  .nav-brand{display:none;}
+  .nav-link{font-size:8px;letter-spacing:1px;}
+  .hero-left{padding:40px 20px;}
+  .hero-right{flex-direction:column;}
+  .stat-block{border-right:none;border-bottom:1px solid var(--border);}
+  .part-header-inner{padding:24px 20px;flex-direction:column;align-items:flex-start;}
+  .module{grid-template-columns:56px 1fr;}
+  .mod-main{padding:20px 20px 20px 16px;}
+  .tools-grid{grid-template-columns:1fr;}
+  .tools-col{border-right:none;border-bottom:1px solid var(--border);padding:20px;}
+  .tools-col:last-child{border-bottom:none;}
+  .sec-hd{padding:28px 20px 0;}
+  .oc-grid{grid-template-columns:1fr;}
+  .oc-card{border-right:none;border-bottom:1px solid var(--border);}
+  .oc-card:last-child{border-bottom:none;}
+  .cert-section{grid-template-columns:1fr;}
+  .cert-left{border-right:none;border-bottom:1px solid var(--border);padding:32px 20px;}
+  .cert-right{padding:32px 20px;}
+  .site-footer{padding:20px;flex-direction:column;text-align:center;}
+  .tools-hd{padding:24px 20px 16px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">DS × ISBR</div>
+  <div class="nav-links">
+    <a href="#meta" class="nav-link meta"><span class="dot"></span>Part I — Meta Ads</a>
+    <a href="#google" class="nav-link google"><span class="dot"></span>Part II — Google Ads</a>
+    <a href="#outcomes" class="nav-link outcomes"><span class="dot"></span>Outcomes</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Digital Scholar × ISBR Business School</div>
+    <h1 class="hero-title">Performance<br><span>Marketing</span><br>Specialisation</h1>
+    <p class="hero-desc">A 30-hour, hands-on curriculum covering Meta Ads and Google Ads — built for MBA students who need to be placement-ready and practically capable from day one.</p>
+    <div class="hero-pills">
+      <span class="pill hi">30 Hours Total</span>
+      <span class="pill">25 Modules</span>
+      <span class="pill">B2C + B2B + D2C</span>
+      <span class="pill">AI-First Throughout</span>
+      <span class="pill">Agency-Style Learning</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-block fade-in">
+      <div class="stat-num">15</div>
+      <div class="stat-unit">Meta Ads Modules</div>
+      <div class="stat-desc">Strategy, creative, lead gen, D2C, CTWA, scaling and an AI-first workflow capstone</div>
+    </div>
+    <div class="stat-block fade-in">
+      <div class="stat-num">10</div>
+      <div class="stat-unit">Google Ads Modules</div>
+      <div class="stat-desc">Search, Display, YouTube, PMax, Smart Bidding, analytics, and a live capstone campaign</div>
+    </div>
+    <div class="stat-block fade-in">
+      <div class="stat-num">2</div>
+      <div class="stat-unit">Live Capstone Projects</div>
+      <div class="stat-desc">One per platform. Built, launched, and presented agency-style by student groups</div>
+    </div>
+    <div class="stat-block fade-in">
+      <div class="stat-num">1</div>
+      <div class="stat-unit">Joint Certificate</div>
+      <div class="stat-desc">Digital Scholar × ISBR — issued on completion of both parts and all projects</div>
+    </div>
+  </div>
+</section>
+
+<!-- PART ONE: META ADS -->
+<section id="meta">
+  <div class="part-header">
+    <div class="part-bar"></div>
+    <div class="part-header-inner">
+      <div>
+        <div class="part-lbl m">Part One — 15 Hours</div>
+        <h2 class="part-title">Meta Ads Performance Lab</h2>
+      </div>
+      <div class="part-badge m">15 Modules</div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">01</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">The S.C.H.O.L.A.R Framework</div><div class="mod-tag">Strategic Foundations of Meta Ads</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>The 7-phase mental model: Setup, Creative, Hooks, Offers, Leads, Automation, Retargeting</li><li>How to read any business and map it to the right campaign type — B2C, B2B, D2C, Lead Gen</li><li>Cross-campaign clarity: what changes and what stays constant across business models</li><li>Students build their own SCHOLAR blueprint for a brand they choose on Day 1</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">Students have a strategic map for any Meta campaign before touching the platform.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">02</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Business Manager & Campaign Infrastructure</div><div class="mod-tag">Backend Setup Done the Agency Way</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Business Manager setup, ad account creation, and team access roles</li><li>Domain verification, Facebook Pixel installation, and Events setup</li><li>CAPI (Conversions API) — why it exists, what it solves, how to connect it</li><li>Campaign folder structure and naming conventions used by agencies</li><li>Common setup mistakes that get accounts flagged or banned</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">A fully configured, agency-standard Meta backend ready to launch.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">03</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Campaign Architecture & Funnel Planning</div><div class="mod-tag">Structure Before Spend</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>The 3-temperature audience model: Cold (TOFU), Warm (MOFU), Hot (BOFU)</li><li>CBO vs ABO — when each makes sense and how to decide</li><li>Campaign stacking: Evergreen campaigns vs Sprint/Launch campaigns</li><li>Funnel mapping: matching campaign objectives to buyer intent</li><li>Creative rotation timelines — when to refresh and what signals to watch</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">Students can design a full-funnel campaign structure before launching a single ad.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">04</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Targeting Mastery & Retargeting Sequences</div><div class="mod-tag">Laser Targeting + Smart Retargeting Loops</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Broad vs Interest vs Behavior vs Lookalike — the real differences</li><li>Building Custom Audiences from pixel data, video views, and engagement</li><li>Exclusion logic: overlap reduction and audience fatigue control</li><li>Advantage+ AI targeting — when to trust it and when to override it</li><li>Retargeting by engagement, actions, and time</li><li>Sequential storytelling with dynamic triggers</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">Students can build audience stacks for cold, warm, and hot traffic with retargeting loops that increase conversion rates.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">05</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Creative Strategy & Copywriting Frameworks</div><div class="mod-tag">Stop the Scroll. Start the Conversion.</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Why creative is now the most powerful targeting lever on Meta</li><li>The 3-second hook rule — what makes someone stop vs scroll</li><li>PAS, AIDA, and Hook-Bridge-CTA frameworks for ad copy</li><li>Writing for B2C vs B2B vs D2C — tone, urgency, and offer positioning</li><li>Social proof creatives: Reviews, UGC, influencer-style content</li><li>Building a swipe file and creative testing matrix</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">Students can write high-converting ad copy for any offer type using a proven framework.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">06</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Ad Formats & AI-Powered Creative Production</div><div class="mod-tag">Build More. Test Faster. Win Bigger.</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Image, Video, Carousel, Collection, and Reel ad formats — when each wins</li><li>Scripting video ads: hook (0–3 sec), body (3–15 sec), CTA (15–30 sec)</li><li>Using Claude + ChatGPT to generate ad copy variations at scale</li><li>Using AI Tools for static and video creative production</li><li>Using Foreplay to spy on competitor ads and model what's working</li><li>Using AI Tools for AI-generated voiceover and avatar ads</li><li>Building a creative testing matrix: 3 hooks × 3 bodies × 2 CTAs = 18 variants from one session</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">Students produce a complete ad creative set — copy, visual, and video — inside the session.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">07</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Creative Compliance & Ad Policies</div><div class="mod-tag">Ship Ads That Don't Get Rejected</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>What gets ads rejected and what gets accounts banned</li><li>Restricted categories: finance, health, education, real estate — how to navigate each</li><li>Text overlay rules, prohibited claims, and how to write compliant copy</li><li>How to appeal a rejected ad without losing campaign momentum</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">Students know how to create compliant ads and recover from rejections professionally.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">08</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Lead Generation Campaigns</div><div class="mod-tag">Build Funnels That Fill Pipelines</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Instant Form campaigns: conditional logic, field optimization, thank-you screen setup</li><li>Form length and qualification optimization — IQL vs MQL vs SQL</li><li>Website lead funnels vs native Meta forms — when each wins</li><li>Lead scoring logic and CRM sync workflows</li><li>Lead funnels for B2B, education, real estate, and service businesses</li><li>WhatsApp + Email nurturing sequences that activate leads after form submission</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">A fully configured lead generation campaign with a qualification funnel, live and running.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">09</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">CTWA — Click-to-WhatsApp Ads</div><div class="mod-tag">From Ad to DM to Deal</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Setting up Click-to-WhatsApp ads from Business Manager</li><li>Pre-filled message templates and approval flow</li><li>Building chatbot flows using WATI for automated lead qualification</li><li>Bulk broadcast and segmentation for follow-up campaigns</li><li>WhatsApp-based CRM workflows for sales teams</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">A CTWA campaign with an automated WhatsApp funnel attached and running.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">10</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">B2B Campaign Strategy on Meta</div><div class="mod-tag">Meta is Not Just for B2C</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Why Meta works for B2B — and the mistakes that make it fail</li><li>Targeting decision-makers: job title stacking, company size, platform behavior signals</li><li>Lead magnet strategy for B2B: reports, webinars, audits, calculators</li><li>Account-Based Marketing on Meta using custom audience lists from LinkedIn or CRM</li><li>Connecting Meta leads to LinkedIn for cross-platform nurturing</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">Students can run a Meta campaign specifically built for B2B lead generation.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">11</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">D2C & Ecommerce Campaigns</div><div class="mod-tag">Full-Stack Product Advertising</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Product catalog setup and dynamic product ads</li><li>Collection ads, carousel ads, and Reels for product discovery</li><li>Retargeting: View to Add-to-Cart to Purchase sequences</li><li>Creative testing strategy specifically for D2C buyers</li><li>Advantage+ Shopping Campaigns — setup, signals, and when to use</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">Students can run full-stack ecommerce ad campaigns for physical product brands.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">12</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Retargeting Funnels & Funnel Recovery</div><div class="mod-tag">Bring Cold Leads Back to Life</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>The 7:28:60:90 recall framework — timing retargeting sequences correctly</li><li>BOFU creative sequencing: testimonial, offer, urgency, comparison</li><li>Retargeting by user action: video views, form opens, site visits, add-to-cart</li><li>Funnel drop-off recovery ads and time-based sequencing (1–3–7–14–30 days)</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">A 3-step retargeting sequence that recovers lost conversions.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">13</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Performance Optimization & Scaling</div><div class="mod-tag">Read the Data. Scale the Winners. Kill the Waste.</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>The metrics that matter: CTR, CPC, CPM, CPL, ROAS, MER, Hook Rate, Hold Rate, ThruPlay, Form Completion Rate, Lead Quality Score</li><li>Reading Ads Manager dashboards like an agency analyst</li><li>Scaling frameworks: Vertical vs Horizontal vs Budget Reallocation</li><li>Campaign Kill/Keep/Scale decision logic — the exact criteria</li><li>Optimization SOPs and live dashboards using Windsor.ai</li><li>Using Claude + ChatGPT to analyze campaign data and generate optimization recommendations</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">Students can audit any live campaign, identify waste, and make data-driven scaling decisions.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">14</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Sales Campaigns & Offer Positioning</div><div class="mod-tag">Convert Attention Into Revenue</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>BOFU sales triggers: Scarcity, Urgency, Bundles, and Limited-Time Offers</li><li>Multiproduct vs single-product ad structures</li><li>Flash sale campaigns and festive drop campaign architecture</li><li>App install campaigns: SDK events, install optimization, post-install LTV tracking</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">Students can structure and launch conversion-optimized sales campaigns for any offer type.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">15</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">AI-First Meta Ads Workflow + Capstone</div><div class="mod-tag">Your Repeatable System for Every Campaign</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Using Claude to generate 20 ad copy variations from one brief in under 5 minutes</li><li>Using ChatGPT with CRAFT framework for audience persona research</li><li>Building a repeatable AI-assisted workflow: Brief → Research → Copy → Creative → Launch → Optimize</li><li>Personal prompt library for Meta Ads: briefs, copy, audience research, reporting summaries</li><li>Group Capstone: Full campaign build — strategy, creative, targeting, launch, and agency-style performance review</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">A complete AI-powered Meta Ads workflow and a live portfolio campaign students can show any employer.</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PART TWO: GOOGLE ADS -->
+<section id="google">
+  <div class="part-header">
+    <div class="part-bar g"></div>
+    <div class="part-header-inner">
+      <div>
+        <div class="part-lbl g">Part Two — 15 Hours</div>
+        <h2 class="part-title">Google Ads Mastery</h2>
+      </div>
+      <div class="part-badge g">10 Modules</div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">01</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Introduction to Google Ads & Keyword Research</div><div class="mod-tag">Build the Foundation Before You Bid</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>What Google Ads is, why it dominates PPC, and how it compares with SEO</li><li>Campaign types overview: Search, Display, YouTube, Shopping, Performance Max</li><li>Search intent mapping: informational vs commercial vs transactional</li><li>Keyword vs search query — the difference that changes everything</li><li>Using Keyword Planner + AI to brainstorm keyword clusters by persona and pain point</li><li>Match types: Broad, Phrase, Exact — when each is appropriate</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">A launch-ready Google Ads account with a keyword research map and campaign structure plan.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">02</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Google Ads Structure & Search Campaign Launch</div><div class="mod-tag">Account Architecture Done Right</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>The full hierarchy: Account → Campaign → Ad Groups → Ads</li><li>How Ad Rank works — Quality Score, bid, and expected impact</li><li>Understanding auctions: why the highest bid does not always win</li><li>Building tightly themed ad groups and campaign blueprints</li><li>Writing Responsive Search Ads (RSAs) with AI-generated headline and description variations</li><li>Ad extensions: sitelinks, callouts, structured snippets, price, and call extensions</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">First live search campaign running with an RSA set and extensions fully configured.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">03</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Advanced Search Ads & Display Ads</div><div class="mod-tag">More Reach. Higher CTR. Lower CPC.</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Dynamic Search Ads (DSAs) and when to use them</li><li>Responsive Display Ads — asset combinations and creative best practices</li><li>Keyword insertion and location insertion for higher relevance</li><li>AI generates ad copy variations and audience-targeted Display creatives</li><li>Placement targeting vs audience targeting on Display</li><li>Frequency capping and viewability settings for Display campaigns</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">High-CTR search campaigns and audience-targeted Display ads running in parallel.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">04</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">YouTube Ads & Shopping Campaigns</div><div class="mod-tag">Video + Commerce Advertising</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>YouTube ad formats: Skippable, Non-Skippable, Bumper, Shorts, Discovery</li><li>Scripting YouTube ads: Hook (0–5 sec), Body, CTA structure</li><li>Custom Intent, In-Market, and Demographics targeting for YouTube</li><li>AI helps script video ads and optimize Shopping product feeds</li><li>Shopping campaign setup: product feed, Merchant Center, bidding strategies</li><li>Optimizing product titles, descriptions, and images for better Shopping CTR</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">YouTube and Shopping campaigns launched and generating impressions within the session.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">05</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Demand Gen & Performance Max</div><div class="mod-tag">Let Google's AI Do the Heavy Lifting</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>What Performance Max is and how it differs from every other campaign type</li><li>Running campaigns across YouTube, Gmail, Discover, Shorts, and Display from one campaign</li><li>How AI combines creatives, finds lookalikes, and optimizes in real time</li><li>Asset group structure: headlines, descriptions, images, videos, and audience signals</li><li>Demand Gen campaigns: awareness-first approach for new product launches</li><li>Budgeting, placements, and asset testing best practices for PMax</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">A live Demand Gen and PMax campaign with full asset groups and audience signals configured.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">06</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Conversion Strategy & Data Loops</div><div class="mod-tag">Teach Google What a Win Looks Like</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Defining valuable conversions vs vanity metrics</li><li>Setting up conversion tracking: website actions, calls, form fills, purchases</li><li>Google Tag Manager basics for clean conversion implementation</li><li>Setting up data loops so Google's algorithm learns from the right actions</li><li>Smart Bidding strategies: Target CPA, Target ROAS, Maximize Conversions</li><li>AI predicts conversion uplift and runs CRO tests automatically</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">A complete conversion blueprint with Smart Bidding activated and data flowing correctly.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">07</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Creative AI — Ads That Convert</div><div class="mod-tag">Copy + Creative Built for Google's Ecosystem</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Copywriting frameworks for Search, Display, and YouTube ads</li><li>Using AI to generate and bulk-test creatives in minutes</li><li>Responsive asset testing — reading asset performance ratings</li><li>Building a personal vault of ready-to-run ad variations by campaign type</li><li>Adapting winning Meta ad creatives for Google's formats</li><li>Visual creative standards for Display: sizes, ratios, and brand safety rules</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">An AI-powered creative library covering every Google Ads format — ready to deploy.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">08</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Budgeting & Scaling Playbook</div><div class="mod-tag">Spend Smart. Scale Strategically.</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Cost allocation across campaign types and channels</li><li>Understanding impression share, lost IS (budget vs rank), and what to fix first</li><li>Using AI to forecast ROI and guide smart budget shifts</li><li>Scaling by audience, location, or product category</li><li>Portfolio bidding strategies for accounts running multiple campaigns</li><li>When to increase budget vs when to restructure the campaign</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">A dynamic scaling strategy for any Google Ads account — ready to implement.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">09</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Analytics, Reporting & Optimization</div><div class="mod-tag">Data Is the Strategy</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>Key metrics: CTR, CPC, ROAS, Quality Score, Conversion Rate, Search Impression Share</li><li>Linking Google Ads with Google Analytics 4 for full funnel visibility</li><li>AI builds real-time dashboards and alerts for performance anomalies</li><li>Search term report audits: what to add, what to negative, what to test</li><li>A/B testing ad copy, landing pages, and bidding strategies systematically</li><li>Using Windsor.ai to pull Google + Meta data into one unified dashboard</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">A live AI-powered performance dashboard tracking every metric that matters.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="module fade-in" onclick="toggle(this)">
+    <div class="mod-num-col"><span class="mod-num">10</span></div>
+    <div class="mod-main">
+      <div class="mod-top"><div class="mod-titles"><div class="mod-name">Capstone — Full Campaign Build on a Live Project</div><div class="mod-tag">Run It. Present It. Own It.</div></div><div class="expand-btn"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div>
+      <div class="mod-body"><div class="mod-body-inner">
+        <div class="kv-lbl">Key Topics</div>
+        <ul class="tlist"><li>End-to-end Google Ads campaign build across Search, Display, YouTube, and PMax</li><li>AI applied at every stage: keyword research, creatives, bidding, and reporting</li><li>Connecting Google Ads strategy with the Meta Ads strategy built in Part One</li><li>Building a cross-platform performance marketing brief: one brand, two platforms, one strategy</li><li>Presenting campaign results as a portfolio-ready case study — agency presentation format</li></ul>
+        <div class="outcome-row"><span class="ot-tag">Outcome</span><span class="ot-txt">A complete, portfolio-ready Google Ads case study with hands-on experience running a live AI-powered cross-platform campaign.</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<div class="tools-section">
+  <div class="tools-hd">Tools Covered Across 30 Hours</div>
+  <div class="tools-grid">
+    <div class="tools-col">
+      <div class="tools-col-ttl m">Meta Ads Stack</div>
+      <div class="chips">
+        <span class="chip">Meta Business Suite</span><span class="chip">Meta Ads Manager</span><span class="chip">Facebook Pixel</span><span class="chip">CAPI</span><span class="chip">WATI</span><span class="chip">Foreplay</span><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Windsor.ai</span>
+      </div>
+    </div>
+    <div class="tools-col">
+      <div class="tools-col-ttl g">Google Ads Stack</div>
+      <div class="chips">
+        <span class="chip">Google Ads Manager</span><span class="chip">Keyword Planner</span><span class="chip">Google Tag Manager</span><span class="chip">Merchant Center</span><span class="chip">Google Analytics 4</span><span class="chip">YouTube Studio</span><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Windsor.ai</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OUTCOMES -->
+<section id="outcomes" class="outcomes-section">
+  <div class="sec-hd">
+    <div class="sec-eyebrow">What Students Walk Away With</div>
+    <h2 class="sec-title">Built to be hired.<br>Trained to perform.</h2>
+  </div>
+  <div class="oc-grid">
+    <div class="oc-card fade-in"><div class="oc-num">01</div><div class="oc-title">A Live Portfolio</div><div class="oc-body">Configured Meta and Google Ads accounts, complete AI-built creative sets, and live campaigns launched and optimized — all presentable to any employer on day one.</div></div>
+    <div class="oc-card fade-in"><div class="oc-num">02</div><div class="oc-title">Agency Experience</div><div class="oc-body">Exposure to how India's top performance marketing agencies operate — briefs, creative reviews, client pitches, and real campaign execution under real budget constraints.</div></div>
+    <div class="oc-card fade-in"><div class="oc-num">03</div><div class="oc-title">AI Tool Proficiency</div><div class="oc-body">Hands-on capability with AI tools used by real marketing teams across both platforms — not just awareness, but practical skill ready to deploy from day one of any job.</div></div>
+  </div>
+</section>
+
+<!-- CERT -->
+<div class="cert-section">
+  <div class="cert-left fade-in">
+    <div class="cert-eyebrow">Joint Certification</div>
+    <h3 class="cert-title">Digital Scholar × ISBR Business School</h3>
+    <p class="cert-desc">Every student who completes both parts and submits their projects receives a jointly issued certificate recognising practical performance marketing capability — valid proof of real-world readiness for any employer.</p>
+    <div class="cert-badge">Performance Marketing Specialisation</div>
+  </div>
+  <div class="cert-right">
+    <ul class="cert-list">
+      <li>S.C.H.O.L.A.R Strategy Framework</li>
+      <li>Meta Ads — Full Stack: Setup, Creative, Lead Gen, D2C, Scaling</li>
+      <li>CTWA + WhatsApp Funnels</li>
+      <li>Google Search, Display, YouTube & PMax</li>
+      <li>Conversion Strategy & Smart Bidding</li>
+      <li>Cross-Platform Analytics & Reporting</li>
+      <li>AI-First Campaign Workflow — Both Platforms</li>
+      <li>Individual Projects + Group Capstone Campaigns</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-txt">Digital Scholar × ISBR — Performance Marketing Specialisation</div>
+  <div class="footer-txt">digitalscholar.in &nbsp;|&nbsp; bde@digitalscholar.in &nbsp;|&nbsp; +91 86104 25655</div>
+</footer>
+
+<script>
+function toggle(el){
+  const wasOpen=el.classList.contains('open');
+  document.querySelectorAll('.module.open').forEach(m=>m.classList.remove('open'));
+  if(!wasOpen) el.classList.add('open');
+}
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+  });
+},{threshold:0.08});
+document.querySelectorAll('.fade-in').forEach((el,i)=>{
+  el.style.transitionDelay=(i%4)*50+'ms';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
